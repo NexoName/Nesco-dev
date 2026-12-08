@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Nesco — your personal productivity space.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Nesco — Your space, your pace</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Nesco home"><span class="brand-mark">N</span><span>nesco<span class="dot">.</span></span></a>
+      <div class="top-actions"><span class="local-pill"><i></i> Saved on device</span><button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button></div>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <div class="greeting">
+          <p class="eyebrow" id="todayLabel">YOUR SPACE, YOUR PACE</p>
+          <h1>Make today<br><em>count.</em></h1>
+          <p class="sub">A little progress is still progress.</p>
+        </div>
+        <div class="progress-card">
+          <div class="card-head"><div><span class="muted small">DAILY PROGRESS</span><h2 id="progressText">0% <small>completed</small></h2></div><div class="progress-ring" id="progressRing"><span id="progressNumber">0%</span></div></div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <div class="stats"><div><strong id="doneCount">0</strong><span>Completed</span></div><div><strong id="leftCount">0</strong><span>Remaining</span></div><div><strong id="noteCount">0</strong><span>Notes</span></div></div>
+        </div>
+        <div class="xp-card">
+          <div class="xp-head"><div><span class="muted small">YOUR LEVEL</span><h2 id="levelText">Level 1</h2></div><div class="xp-total"><strong id="xpTotal">0</strong><span>Total XP</span></div></div>
+          <div class="progress-track"><span id="xpBar"></span></div>
+          <p class="xp-note" id="xpNote">0 / 100 XP to level 2</p>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Today's focus</h2></div><button type="button" class="text-btn" data-go="tasks">See all →</button></div>
+        <div class="task-preview" id="homeTasks"></div>
+        <div class="quick-grid">
+          <button type="button" class="quick-card" data-go="tasks"><span class="quick-icon purple">✓</span><b>Tasks</b><small>Plan your day</small></button>
+          <button type="button" class="quick-card" data-go="notes"><span class="quick-icon blue">▤</span><b>Notes</b><small>Save your thoughts</small></button>
+          <button type="button" class="quick-card" data-go="focus"><span class="quick-icon green">◷</span><b>Focus</b><small>Get in the zone</small></button>
+        </div>
+      </section>
+
+      <section class="page" id="tasksPage">
+        <div class="page-title"><p class="eyebrow">GET THINGS DONE</p><h1>Your tasks<span class="dot">.</span></h1><p class="sub">Turn intentions into action.</p></div>
+        <form id="taskForm" class="add-form"><input id="taskInput" maxlength="100" placeholder="What needs to get done?" autocomplete="off" required><button class="primary-btn" aria-label="Add task">＋</button></form>
+        <div class="filter-row"><button type="button" class="filter active" data-filter="all">All</button><button type="button" class="filter" data-filter="active">To do</button><button type="button" class="filter" data-filter="done">Completed</button></div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="page" id="notesPage">
+        <div class="page-title"><p class="eyebrow">THINK IT. SAVE IT.</p><h1>Your notes<span class="dot">.</span></h1><p class="sub">Keep important thoughts close.</p></div>
+        <form id="noteForm" class="note-editor"><input id="noteTitle" maxlength="70" placeholder="Note title" required><textarea id="noteBody" rows="4" maxlength="2000" placeholder="Start writing..."></textarea><button class="primary-btn wide">Save note <span>↗</span></button></form>
+        <div class="section-heading"><h2>All notes</h2><span class="muted small" id="notesTotal">0 saved</span></div>
+        <div id="notesList" class="notes-grid"></div>
+      </section>
+
+      <section class="page" id="focusPage">
+        <div class="page-title"><p class="eyebrow">ONE THING AT A TIME</p><h1>Find your focus<span class="dot">.</span></h1><p class="sub">Give your attention room to work.</p></div>
+        <div class="timer-card">
+          <div class="timer-mode"><button type="button" class="mode active" data-minutes="25">Focus</button><button type="button" class="mode" data-minutes="5">Short break</button><button type="button" class="mode" data-minutes="15">Long break</button></div>
+          <div class="timer-face"><svg viewBox="0 0 220 220"><circle class="timer-bg" cx="110" cy="110" r="96"/><circle class="timer-progress" id="timerCircle" cx="110" cy="110" r="96"/></svg><div class="timer-value"><strong id="timerDisplay">25:00</strong><span id="timerStatus">READY WHEN YOU ARE</span></div></div>
+          <div class="timer-controls"><button type="button" class="primary-btn" id="timerStart">Start focus</button><button type="button" class="secondary-btn" id="timerReset">Reset</button></div>
+          <p class="timer-tip">Small sessions. Meaningful progress.</p>
+        </div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="page-title"><p class="eyebrow">MAKE IT YOURS</p><h1>Settings<span class="dot">.</span></h1><p class="sub">Your data stays on this device.</p></div>
+        <div class="settings-card"><div><b>Appearance</b><small>Switch between dark and light</small></div><button type="button" class="secondary-btn" id="appearanceBtn">Toggle theme</button></div>
+        <div class="settings-card"><div><b>Export your data</b><small>Download tasks and notes as JSON</small></div><button type="button" class="secondary-btn" id="exportBtn">Export</button></div>
+        <div class="settings-card"><div><b>Clear all data</b><small>Removes local tasks and notes. XP and theme are kept.</small></div><button type="button" class="danger-btn" id="clearBtn">Clear data</button></div>
+        <div class="about"><span class="brand-mark">N</span><h2>nesco<span class="dot">.</span></h2><p>Version 1.1 · Made for your momentum.</p><small>Free edition</small></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button type="button" class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
+      <button type="button" class="nav-item" data-page="tasks"><span>✓</span><small>Tasks</small></button>
+      <button type="button" class="nav-item" data-page="notes"><span>▤</span><small>Notes</small></button>
+      <button type="button" class="nav-item" data-page="focus"><span>◷</span><small>Focus</small></button>
+      <button type="button" class="nav-item" data-page="settings"><span>⚙</span><small>More</small></button>
+    </nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+  </html>
